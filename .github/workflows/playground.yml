@@ -48,8 +48,9 @@ jobs:
           go test ./...
           go test -coverprofile=coverage.out .
           go tool cover -func=coverage.out
-          below=$(go tool cover -func=coverage.out | awk '$NF != "100.0%"')
-          if [ -n "$below" ]; then echo "::error::coverage below 100% on:"; echo "$below"; exit 1; fi
+          # covblocks counts uncovered blocks: go tool cover -func rounds 99.95% to 100.0%.
+          GOBIN="$RUNNER_TEMP/bin" go -C "${{ github.workspace }}/tools/covblocks" install github.com/go-fleettools/fleettools/cmd/covblocks
+          "$RUNNER_TEMP/bin/covblocks" --max 0 coverage.out
       - name: race
         run: go test -race ./...
       - name: js/wasm build, and its size
