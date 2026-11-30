@@ -71,8 +71,8 @@ jobs:
           cache-dependency-path: playground/go.sum
       - name: install the gates
         run: |
-          go install github.com/go-widgets/mvvmlint/cmd/mvvmlint@v0.4.0
-          go install github.com/go-widgets/bricolint/cmd/bricolint@v0.1.0
+          go -C "${{ github.workspace }}/tools/mvvmlint" install github.com/go-widgets/mvvmlint/cmd/mvvmlint
+          go -C "${{ github.workspace }}/tools/bricolint" install github.com/go-widgets/bricolint/cmd/bricolint
       - name: mvvmlint
         run: go vet -vettool="$(go env GOPATH)/bin/mvvmlint" ./...
       - name: bricolint
